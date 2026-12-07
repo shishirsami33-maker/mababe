@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #120a10;
+  --bg-dark-elevated: #1c1018;
+  --bg-light: #ffffff;
+  --bg-blush: #ffe4f0;
+  --pink-hot: #ff2e93;
+  --pink-deep: #b0125f;
+  --text-light: #ffffff;
+  --text-light-muted: #dfcad6;
+  --text-dark: #120a10;
+  --text-dark-muted: #523b48;
+}
+
+@theme inline {
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-dark-elevated: var(--bg-dark-elevated);
+  --color-bg-light: var(--bg-light);
+  --color-bg-blush: var(--bg-blush);
+  --color-pink-hot: var(--pink-hot);
+  --color-pink-deep: var(--pink-deep);
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Display typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.text-outline-pink {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ff2e93;
+  text-stroke: 1.5px #ff2e93;
+}
+
+@media (min-width: 768px) {
+  .text-outline-pink {
+    -webkit-text-stroke: 2.5px #ff2e93;
+    text-stroke: 2.5px #ff2e93;
+  }
+}
+
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.32);
+  text-stroke: 1.5px rgba(255, 255, 255, 0.32);
+}
+
+/* Infinite marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
